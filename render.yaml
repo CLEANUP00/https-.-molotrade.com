@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: trading-signals
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: trading-db
+          property: connectionString
+      - key: ADMIN_IDS
+        value: "1"
+      - key: BINANCE_UID
+        value: "1107952051"
+      - key: SITE_NAME
+        value: "Trading Signals"
+
+databases:
+  - name: trading-db
+    databaseName: trading_db
+    plan: free
